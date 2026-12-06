@@ -1,0 +1,107 @@
+name: Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Carpeta dentro de videos/ (ej: demo)"
+        required: true
+        default: demo
+      etapa:
+        description: "preview = prueba rápida y hojas de revisión · final = render completo + Release"
+        type: choice
+        options:
+          - preview
+          - final
+        default: preview
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      SLUG: ${{ inputs.slug }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Paquetes del sistema
+        run: >
+          sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+          libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2
+          libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1
+          libatk-bridge2.0-0 libcups2
+
+      - name: Python (voz y marcas por palabra)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install kokoro soundfile numpy faster-whisper pillow
+
+      - name: Node (Remotion)
+        run: npm install
+
+      - name: Validar guion y marca
+        run: python scripts/validate.py "videos/$SLUG/script.json"
+
+      - name: Voz
+        run: python scripts/tts.py "$SLUG"
+
+      - name: Marcas por palabra
+        run: python scripts/words.py "$SLUG"
+
+      - name: Props
+        run: python scripts/props.py "$SLUG"
+
+      - name: Preview y hojas de revisión
+        if: inputs.etapa == 'preview'
+        run: |
+          mkdir -p out
+          npx remotion render src/index.jsx Main out/preview.mp4 --props="public/$SLUG/props.json" --scale=0.5 --crf=28
+          python scripts/stills.py "$SLUG"
+
+      - name: Subir archivos de revisión
+        if: inputs.etapa == 'preview'
+        uses: actions/upload-artifact@v4
+        with:
+          name: revision-${{ inputs.slug }}
+          path: |
+            qa/${{ inputs.slug }}/hoja_*.png
+            out/preview.mp4
+            public/${{ inputs.slug }}/timeline.json
+
+      - name: Render final (video, Shorts y miniatura)
+        if: inputs.etapa == 'final'
+        run: |
+          mkdir -p out
+          npx remotion render src/index.jsx Main out/raw.mp4 --props="public/$SLUG/props.json" --jpeg-quality=95
+          ffmpeg -y -i out/raw.mp4 -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:v copy -c:a aac -b:a 192k "out/$SLUG.mp4"
+          for f in public/$SLUG/short_*.json; do
+            [ -e "$f" ] || continue
+            n=$(basename "$f" .json)
+            npx remotion render src/index.jsx Short "out/raw_$n.mp4" --props="$f" --jpeg-quality=95
+            ffmpeg -y -i "out/raw_$n.mp4" -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:v copy -c:a aac -b:a 192k "out/${SLUG}_$n.mp4"
+          done
+          npx remotion still src/index.jsx Thumb "out/${SLUG}_miniatura.png" --props="public/$SLUG/thumb.json"
+          cp "public/$SLUG/publicar.txt" "out/${SLUG}_publicar.txt"
+
+      - name: Publicar en Releases
+        if: inputs.etapa == 'final'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.slug }}-${{ github.run_number }}
+          name: ${{ inputs.slug }}
+          files: |
+            out/${{ inputs.slug }}.mp4
+            out/${{ inputs.slug }}_short_*.mp4
+            out/${{ inputs.slug }}_miniatura.png
+            out/${{ inputs.slug }}_publicar.txt
