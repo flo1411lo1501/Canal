@@ -1,0 +1,3 @@
+Poné acá los efectos de sonido (formato mp3) con estos nombres exactos:
+  whoosh.mp3   pop.mp3   hit.mp3
+Después, en cada escena del guion, "sfx" puede ser: none, whoosh, pop o hit.

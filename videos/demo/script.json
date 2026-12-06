@@ -1,0 +1,41 @@
+{
+  "demo": true,
+  "slug": "demo",
+  "lang": "es",
+  "music": null,
+  "package": {
+    "title": "Por qué se te duerme el brazo",
+    "description": "Video de prueba del motor. No publicar.",
+    "tags": ["prueba"],
+    "thumbnail": {
+      "items": [{"c": "Circuit", "tone": "alert"}],
+      "words": "SE APAGA"
+    }
+  },
+  "fuentes": ["(el demo no necesita fuentes; los videos reales sí)"],
+  "scenes": [
+    {"id": "s01", "part": "hook", "text": "Presionas un nervio durante diez minutos y no sientes absolutamente nada.",
+     "layout": "row", "items": [{"c": "Circuit", "tone": "alert"}], "key": "nada", "camera": "zoom", "sfx": "none"},
+    {"id": "s02", "part": "hook", "text": "Pero cuando sueltas la presión, el brazo se llena de hormigueo.",
+     "layout": "row", "items": [{"c": "Cell", "tone": "mech"}, {"c": "Circuit", "tone": "mech"}], "key": "hormigueo", "camera": "panL", "sfx": "none"},
+    {"id": "s03", "part": "hook", "text": "¿Por qué el problema empieza justo cuando el nervio se libera?",
+     "layout": "row", "items": [{"c": "Lock", "tone": "alert"}], "key": "nervio", "camera": "zoom", "sfx": "none"},
+    {"id": "s04", "part": "body", "text": "Cada nervio es un cable que transporta señales eléctricas hasta el cerebro.",
+     "layout": "flow", "items": [{"c": "Cell", "tone": "mech"}, {"c": "Circuit", "tone": "mech"}, {"c": "Heart", "tone": "neutral"}], "key": "cable", "camera": "panR", "sfx": "none"},
+    {"id": "s05", "part": "body", "text": "Al comprimirlo, la señal se corta y el cerebro deja de recibir información.",
+     "layout": "row", "items": [{"c": "Circuit", "tone": "alert"}, {"c": "Battery", "tone": "alert", "p": {"level": 0.1}}], "key": "señal", "camera": "panUp", "sfx": "none"},
+    {"id": "s06", "part": "body", "text": "Al soltarlo, los nervios se reactivan de golpe y disparan señales desordenadas.",
+     "layout": "row", "items": [{"c": "Battery", "tone": "mech", "p": {"level": 0.9}}, {"c": "Scale", "tone": "neutral"}], "key": "desordenadas", "camera": "zoom", "sfx": "none"},
+    {"id": "s07", "part": "body", "text": "Ese hormigueo suele ser tu nervio recuperando su función.",
+     "layout": "row", "items": [{"c": "Drop", "tone": "mech"}], "key": "hormigueo", "camera": "panL", "sfx": "none", "music_cut": true},
+    {"id": "s08", "part": "bridge", "text": "Pero no todos los hormigueos son inocentes.",
+     "layout": "row", "items": [{"c": "Arrow", "tone": "alert"}], "key": "inocentes", "camera": "zoom", "sfx": "none"},
+    {"id": "s09", "part": "bridge", "text": "Algunos aparecen sin presión alguna y avisan de un problema más profundo.",
+     "layout": "row", "items": [{"c": "Heart", "tone": "alert"}, {"c": "Lock", "tone": "alert"}], "key": "profundo", "camera": "panR", "sfx": "none"},
+    {"id": "s10", "part": "bridge", "text": "En el siguiente video te muestro cuáles son, y cómo reconocerlos.",
+     "layout": "row", "items": [{"c": "Arrow", "tone": "mech"}], "key": "cuáles", "camera": "zoom", "sfx": "none"}
+  ],
+  "shorts": [
+    {"from": "s01", "to": "s03", "caption": "¿Por qué se duerme el brazo?"}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "demo": true,
+  "slug": "catalogo",
+  "lang": "es",
+  "music": null,
+  "package": {
+    "title": "Catálogo de componentes",
+    "description": "Prueba visual de todos los componentes.",
+    "tags": ["prueba"],
+    "thumbnail": {
+      "items": [{"c": "Lock", "tone": "alert"}, {"c": "Heart", "tone": "mech"}],
+      "words": "CATALOGO VISUAL"
+    }
+  },
+  "scenes": [
+    {"id": "c1", "part": "body", "text": "Primera escena con tres componentes de la biblioteca visual.",
+     "layout": "row", "items": [{"c": "Lock", "tone": "neutral"}, {"c": "Battery", "tone": "alert", "p": {"level": 0.3}}, {"c": "Scale", "tone": "mech"}], "key": "tres", "camera": "zoom", "sfx": "none"},
+    {"id": "c2", "part": "body", "text": "Segunda escena con otros tres componentes distintos.",
+     "layout": "flow", "items": [{"c": "Heart", "tone": "alert"}, {"c": "Cell", "tone": "mech"}, {"c": "Circuit", "tone": "neutral"}], "key": "tres", "camera": "panL", "sfx": "none"},
+    {"id": "c3", "part": "body", "text": "Tercera escena con los dos componentes que faltaban.",
+     "layout": "row", "items": [{"c": "Drop", "tone": "mech"}, {"c": "Arrow", "tone": "alert"}], "key": "faltaban", "camera": "panR", "sfx": "none"}
+  ]
+}

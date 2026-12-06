@@ -1,0 +1,2 @@
+Poné acá las pistas de música ambiental (mp3). En el guion se elige con
+"music": "nombre-del-archivo.mp3". Si "music" es null, el video no lleva música.
