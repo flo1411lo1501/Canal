@@ -2,6 +2,8 @@
   "demo": true,
   "slug": "demo",
   "lang": "es",
+  "voice": "em_alex",
+"speed": 1.05,
   "music": null,
   "package": {
     "title": "Por qué se te duerme el brazo",
